@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+ornis.ayarlar.json
+
+# Yapay zekâ aracı ayarları (projenin parçası değil)
+.agents/
+skills-lock.json
+.claude/

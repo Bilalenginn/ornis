@@ -1,0 +1,9 @@
+{
+  // Bu dosyayı "ornis.ayarlar.json" adıyla kopyalayın ve şifrenizi yazın.
+  // ornis.ayarlar.json GitHub'a yüklenmez (.gitignore).
+  "BaglantiMetni": "Host=localhost;Port=5432;Database=ornis;Username=postgres;Password=SIFRENIZ",
+  "OllamaAdresi": "http://localhost:11434",
+  "OllamaModeli": "qwen2.5:7b",
+  "OllamaGorselModeli": "qwen3.5:9b",
+  "OllamaZamanAsimiSaniye": 240
+}
