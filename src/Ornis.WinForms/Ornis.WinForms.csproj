@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- DevExpress arayüzü. Sunum katmanı: sadece Core'daki servisleri ve
+       Altyapi'deki UygulamaBaglami'nı kullanır, SQL bilmez. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <!-- Kurduğun DevExpress sürümüne göre SADECE bu satırı değiştir (ör. 25.2.*). -->
+    <DevExpressSurumu>26.1.*</DevExpressSurumu>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Win.Design: tüm WinForms kontrolleri + Visual Studio tasarımcı desteği. -->
+    <PackageReference Include="DevExpress.Win.Design" Version="$(DevExpressSurumu)" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- WinForms SDK'sı örtük using listesine System.IO'yu koymuyor. -->
+    <Using Include="System.IO" />
+    <Using Include="Ornis.WinForms.Gorunum" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Ornis.Altyapi\Ornis.Altyapi.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Tür fotoğrafları (Wikimedia Commons, CC lisanslı; bkz. Gorseller/Turler/KAYNAKLAR.md) -->
+    <None Include="Gorseller\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\ornis.ayarlar.json" Link="ornis.ayarlar.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\ornis.ayarlar.json')" />
+  </ItemGroup>
+</Project>
