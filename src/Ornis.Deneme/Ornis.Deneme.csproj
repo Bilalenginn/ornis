@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Arayüzden önce veri katmanını ve girişi denemek için küçük konsol aracı. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Ornis.Altyapi\Ornis.Altyapi.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Çözüm klasöründeki tek ayar dosyası çıktı klasörüne kopyalanır. -->
+    <None Include="..\ornis.ayarlar.json" Link="ornis.ayarlar.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\ornis.ayarlar.json')" />
+  </ItemGroup>
+</Project>
